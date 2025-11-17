@@ -1,0 +1,17 @@
+# Users configuration file
+# Define your RADIUS users here
+
+# Default user - change password for security
+testuser Cleartext-Password := "testpassword"
+	Service-Type = Login-User,
+	Framed-Protocol = PPP,
+	Framed-IP-Address = 192.168.1.100,
+	Framed-IP-Netmask = 255.255.255.0,
+	Framed-Routing = Broadcast-Listen,
+	Framed-MTU = 1500,
+	Framed-Compression = Van-Jacobson-TCP-IP
+
+# Another example user
+admin Cleartext-Password := "adminpassword"
+	Service-Type = Administrative-User,
+	Session-Timeout = 3600

@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  radius-server:
+    build: .
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development

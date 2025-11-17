@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>RADIUS Server Management</h1>
+        <p class="lead">Welcome to your RADIUS server management interface.</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Users</h5>
+                        <p class="card-text">Manage RADIUS users for authentication.</p>
+                        <a href="/users" class="btn btn-primary">View Users</a>
+                        <a href="/add_user" class="btn btn-secondary">Add User</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Clients</h5>
+                        <p class="card-text">Manage RADIUS clients (MikroTik routers).</p>
+                        <a href="/clients" class="btn btn-primary">View Clients</a>
+                        <a href="/add_client" class="btn btn-secondary">Add Client</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <h3>Server Information</h3>
+            <ul>
+                <li><strong>Authentication Port:</strong> UDP 1812</li>
+                <li><strong>Accounting Port:</strong> UDP 1813</li>
+                <li><strong>Database:</strong> PostgreSQL (Supabase)</li>
+                <li><strong>Web Interface:</strong> Port 5000</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

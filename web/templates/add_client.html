@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>Add RADIUS Client</h1>
+        
+        <form method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">Client Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="ip_address" class="form-label">IP Address</label>
+                <input type="text" class="form-control" id="ip_address" name="ip_address" placeholder="e.g., 192.168.1.1 or 192.168.1.0/24" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="secret" class="form-label">Shared Secret</label>
+                <input type="password" class="form-control" id="secret" name="secret" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Add Client</button>
+            <a href="/clients" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

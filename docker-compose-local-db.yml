@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: radius_db
+      POSTGRES_USER: radius_user
+      POSTGRES_PASSWORD: radius_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_local_db.sql:/docker-entrypoint-initdb.d/init.sql
+
+  radius-server:
+    build: .
+    depends_on:
+      - postgres
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+      - "5000:5000"
+    environment:
+      - DB_HOST=postgres
+      - DB_NAME=radius_db
+      - DB_USER=radius_user
+      - DB_PASS=radius_pass
+      - DB_PORT=5432
+    volumes:
+      - ./logs:/var/log/radius
+
+volumes:
+  postgres_data:

@@ -1,0 +1,47 @@
+# fly.toml app configuration file generated for radius-server on 2025-11-17T10:00:00Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = "radius-server"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PRIMARY_REGION = "iad"
+
+[[services]]
+  protocol = "udp"
+  internal_port = 1812
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 1812
+    handlers = []
+
+[[services]]
+  protocol = "udp"
+  internal_port = 1813
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 1813
+    handlers = []
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 5000
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+  
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+[deploy]
+  release_command = "echo 'Deploying RADIUS server'"
